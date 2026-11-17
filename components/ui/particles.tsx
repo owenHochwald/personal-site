@@ -24,6 +24,7 @@ export const Particles: React.FC<ParticlesProps> = ({
   vy = 0,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationFrame = useRef(0);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const context = useRef<CanvasRenderingContext2D | null>(null);
   const circles = useRef<any[]>([]);
@@ -46,6 +47,7 @@ export const Particles: React.FC<ParticlesProps> = ({
 
     return () => {
       window.removeEventListener("resize", initCanvas);
+      window.cancelAnimationFrame(animationFrame.current);
     };
   }, []);
 
@@ -242,7 +244,7 @@ export const Particles: React.FC<ParticlesProps> = ({
         );
       }
     });
-    window.requestAnimationFrame(animate);
+    animationFrame.current = window.requestAnimationFrame(animate);
   };
 
   return (

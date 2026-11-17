@@ -89,6 +89,7 @@ export type MorphingDialogTriggerProps = {
   className?: string
   style?: React.CSSProperties
   triggerRef?: React.RefObject<HTMLDivElement>
+  label?: string
 }
 
 function MorphingDialogTrigger({
@@ -96,8 +97,14 @@ function MorphingDialogTrigger({
   className,
   style,
   triggerRef,
+  label = 'Open video dialog',
 }: MorphingDialogTriggerProps) {
-  const { setIsOpen, isOpen, uniqueId } = useMorphingDialog()
+  const {
+    setIsOpen,
+    isOpen,
+    uniqueId,
+    triggerRef: contextTriggerRef,
+  } = useMorphingDialog()
 
   const handleClick = useCallback(() => {
     setIsOpen(!isOpen)
@@ -115,7 +122,8 @@ function MorphingDialogTrigger({
 
   return (
     <motion.div
-      ref={triggerRef}
+      ref={triggerRef || contextTriggerRef}
+      tabIndex={0}
       layoutId={`dialog-${uniqueId}`}
       className={cn('relative cursor-pointer', className)}
       onClick={handleClick}
@@ -125,7 +133,7 @@ function MorphingDialogTrigger({
       aria-haspopup="dialog"
       aria-expanded={isOpen}
       aria-controls={`motion-ui-morphing-dialog-content-${uniqueId}`}
-      aria-label={`Open dialog ${uniqueId}`}
+      aria-label={label}
     >
       {children}
     </motion.div>
@@ -133,6 +141,7 @@ function MorphingDialogTrigger({
 }
 
 export type MorphingDialogContentProps = {
+  label?: string
   children: React.ReactNode
   className?: string
   style?: React.CSSProperties
@@ -142,6 +151,7 @@ function MorphingDialogContent({
   children,
   className,
   style,
+  label = 'Video demo',
 }: MorphingDialogContentProps) {
   const { setIsOpen, isOpen, uniqueId, triggerRef } = useMorphingDialog()
   const containerRef = useRef<HTMLDivElement>(null!)
@@ -180,10 +190,11 @@ function MorphingDialogContent({
   }, [setIsOpen, firstFocusableElement, lastFocusableElement])
 
   useEffect(() => {
+    const triggerElement = triggerRef.current
     if (isOpen) {
       document.body.classList.add('overflow-hidden')
       const focusableElements = containerRef.current?.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        'button, [href], input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])',
       )
       if (focusableElements && focusableElements.length > 0) {
         setFirstFocusableElement(focusableElements[0] as HTMLElement)
@@ -195,6 +206,10 @@ function MorphingDialogContent({
     } else {
       document.body.classList.remove('overflow-hidden')
       triggerRef.current?.focus()
+    }
+    return () => {
+      document.body.classList.remove('overflow-hidden')
+      triggerElement?.focus({ preventScroll: true })
     }
   }, [isOpen, triggerRef])
 
@@ -210,10 +225,10 @@ function MorphingDialogContent({
       layoutId={`dialog-${uniqueId}`}
       className={cn('overflow-hidden', className)}
       style={style}
+      id={`motion-ui-morphing-dialog-content-${uniqueId}`}
       role="dialog"
       aria-modal="true"
-      aria-labelledby={`motion-ui-morphing-dialog-title-${uniqueId}`}
-      aria-describedby={`motion-ui-morphing-dialog-description-${uniqueId}`}
+      aria-label={label}
     >
       {children}
     </motion.div>
