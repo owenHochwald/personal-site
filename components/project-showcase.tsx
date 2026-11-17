@@ -176,8 +176,7 @@ export function ProjectShowcase() {
       <div className="project-sticky">
         <div className="showcase-heading">
           <div>
-            <p className="section-kicker">Selected work</p>
-            <h2 id="projects-title">Built to be used.</h2>
+            <h2 id="projects-title">Selected work</h2>
           </div>
           <div className="showcase-navigation">
             <span aria-live="polite">

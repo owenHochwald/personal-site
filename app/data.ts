@@ -149,7 +149,7 @@ export const EDUCATION: Education[] = [
     {
         school: 'University of British Columbia',
         link: 'https://www.cs.ubc.ca/about/numbers',
-        degree: "BSc Computer Science - Dean's List - Trek Excellence Scholar",
+        degree: "BSc Computer Science · Finishing in three years · Dean's List · Trek Excellence Scholar · Jane Banks Scholar",
         start: '2024',
         end: '2027',
         gpa: '4.0/4.0',
@@ -200,10 +200,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     {
         label: 'LinkedIn',
         link: 'https://www.linkedin.com/in/ohoch/',
-    },
-    {
-        label: 'Kaggle',
-        link: 'https://www.kaggle.com/owenhochwald',
     },
     {
         label: 'Resume',

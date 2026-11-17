@@ -11,7 +11,7 @@ const WireframeOrb = dynamic(
   { ssr: false },
 )
 import { useEffect, useId, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import {
   ArrowUpRight,
   Github,
@@ -28,6 +28,37 @@ export function Header() {
   const reduced = useReducedMotion()
   const root = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
+  const links = useRef<HTMLDivElement>(null)
+  const [dimensions, setDimensions] = useState({
+    trigger: 32,
+    links: 147,
+    width: 230,
+  })
+  useEffect(() => {
+    const measure = () => {
+      const next = {
+        trigger: trigger.current?.offsetHeight ?? 32,
+        links: links.current?.offsetHeight ?? 147,
+        width: Math.min(230, window.innerWidth - 100),
+      }
+      setDimensions((previous) =>
+        previous.trigger === next.trigger &&
+        previous.links === next.links &&
+        previous.width === next.width
+          ? previous
+          : next,
+      )
+    }
+    const observer = new ResizeObserver(measure)
+    if (trigger.current) observer.observe(trigger.current)
+    if (links.current) observer.observe(links.current)
+    window.addEventListener('resize', measure)
+    measure()
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
   const id = useId()
   const [spark, setSpark] = useState<{
     x: number
@@ -66,7 +97,7 @@ export function Header() {
         <Link href="/" className="font-medium text-black dark:text-white">
           {reduced ? 'Owen Hochwald' : <GlitchText>Owen Hochwald</GlitchText>}
         </Link>
-        <p className="text-zinc-600 dark:text-zinc-500">
+        <div className="text-zinc-600 dark:text-zinc-500">
           Building{' '}
           {reduced ? (
             <span>distributed systems</span>
@@ -82,7 +113,7 @@ export function Header() {
               <span>things that ship</span>
             </TextLoop>
           )}
-        </p>
+        </div>
         <div className="header-actions mt-2">
           <button
             className="command-hint"
@@ -105,8 +136,17 @@ export function Header() {
           </button>
           <div className="contact-anchor" ref={root}>
             <motion.div
-              layout={!reduced}
-              transition={{ type: 'spring', stiffness: 370, damping: 32 }}
+              initial={false}
+              animate={{
+                width: open ? dimensions.width : 116,
+                height: dimensions.trigger + (open ? dimensions.links : 0),
+                borderRadius: open ? 18 : 12,
+              }}
+              transition={
+                reduced
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 400, damping: 24, mass: 0.85 }
+              }
               className={`contact-shell ${open ? 'is-open' : ''}`}
             >
               <button
@@ -140,44 +180,36 @@ export function Header() {
                   />
                 )}
               </button>
-              <AnimatePresence initial={false}>
-                {open && (
-                  <motion.div
-                    id={id}
-                    className="contact-links"
-                    initial={{
-                      opacity: reduced ? 1 : 0,
-                    }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
+              <div
+                id={id}
+                ref={links}
+                className="contact-links"
+                aria-hidden={!open}
+                inert={!open}
+              >
+                {contacts.map(({ label, href, icon: Icon }, index) => (
+                  <motion.a
+                    key={label}
+                    href={href}
+                    target={label === 'Email' ? undefined : '_blank'}
+                    rel={label === 'Email' ? undefined : 'noopener noreferrer'}
+                    initial={false}
+                    animate={{ opacity: open ? 1 : 0, y: open ? 0 : -8 }}
                     transition={
                       reduced
                         ? { duration: 0 }
-                        : { type: 'spring', stiffness: 370, damping: 32 }
+                        : {
+                            duration: open ? 0.18 : 0.09,
+                            delay: open ? 0.09 + index * 0.045 : 0,
+                          }
                     }
                   >
-                    {contacts.map(({ label, href, icon: Icon }, index) => (
-                      <motion.a
-                        key={label}
-                        href={href}
-                        target={label === 'Email' ? undefined : '_blank'}
-                        rel={
-                          label === 'Email' ? undefined : 'noopener noreferrer'
-                        }
-                        initial={reduced ? false : { opacity: 0, y: -8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          delay: reduced ? 0 : 0.1 + index * 0.055,
-                        }}
-                      >
-                        <Icon size={17} />
-                        <span>{label}</span>
-                        <ArrowUpRight size={15} />
-                      </motion.a>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    <Icon size={17} />
+                    <span>{label}</span>
+                    <ArrowUpRight size={15} />
+                  </motion.a>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>

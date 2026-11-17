@@ -11,6 +11,7 @@ export function CommandPalette() {
     const router = useRouter()
     const pathname = usePathname()
     const inputRef = useRef<HTMLInputElement>(null)
+    const returnFocusRef = useRef<HTMLElement | null>(null)
     // Ref so the capture listener always sees current search without re-registering
     const searchRef = useRef(search)
     searchRef.current = search
@@ -20,12 +21,13 @@ export function CommandPalette() {
         const down = (e: KeyboardEvent) => {
             if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
                 e.preventDefault()
-                setOpen((o) => !o)
+                if (!open) returnFocusRef.current = document.activeElement as HTMLElement | null
+                setOpen(!open)
             }
         }
         document.addEventListener('keydown', down)
         return () => document.removeEventListener('keydown', down)
-    }, [])
+    }, [open])
 
     // Vim-style navigation — capture phase so we intercept before the input types the character
     // - j / k / h / l when search is empty (pure vim mode)
@@ -37,7 +39,18 @@ export function CommandPalette() {
                 new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true })
             )
         }
+        const dismiss = () => {
+            setOpen(false)
+            setSearch('')
+            returnFocusRef.current?.focus({ preventScroll: true })
+        }
         const handler = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                e.preventDefault()
+                e.stopPropagation()
+                dismiss()
+                return
+            }
             // Ctrl+j / Ctrl+n → ArrowDown  (works even while typing in search)
             if ((e.key === 'j' || e.key === 'n') && e.ctrlKey) {
                 e.preventDefault()
@@ -65,7 +78,7 @@ export function CommandPalette() {
             e.preventDefault()
             e.stopPropagation()
             if (mapped === 'Escape') {
-                setOpen(false)
+                dismiss()
                 return
             }
             dispatch(mapped)

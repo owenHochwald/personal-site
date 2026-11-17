@@ -14,16 +14,12 @@ export default function Personal() {
   return (
     <main className="home-main">
       <section className="home-intro">
-        <p className="section-kicker">UBC Computer Science · Class of 2027</p>
-        <h1>
-          Building systems.
-          <br />
-          Shipping useful things.
-        </h1>
+        <p className="section-kicker">
+          UBC Computer Science · Finishing in three years, expected 2027
+        </p>
+        <h1>Backend, infrastructure &amp; systems.</h1>
         <p className="intro-copy">
-          I’m Owen, a software engineer building distributed systems, terminal
-          tooling, and ML-powered products. I’m drawn to hard problems where
-          performance matters.
+          I’m Owen, a software engineer drawn to learning and hard problems.
         </p>
         <a href="#projects" className="intro-link">
           Explore my work <ArrowDown size={16} />
@@ -115,17 +111,11 @@ export default function Personal() {
         ))}
       </section>
       <section className="home-section connect-section">
-        <p className="section-kicker">Let’s build something</p>
-        <h2>
-          Good work starts
-          <br />
-          with a conversation.
-        </h2>
+        <h2>Let’s talk.</h2>
         <p>
-          I&apos;m looking for high-signal engineering roles — distributed
-          systems, infra, or anything where performance matters. Graduating UBC
-          2027. If you&apos;re building something hard,{' '}
-          <a href={`mailto:${EMAIL}`}>reach out</a>.
+          I enjoy connecting with people who are curious about engineering and
+          learning. <a href={`mailto:${EMAIL}`}>Reach out</a> if you’d like to
+          compare notes or share what you’re working on.
         </p>
         <a className="email-link" href={`mailto:${EMAIL}`}>
           {EMAIL}
