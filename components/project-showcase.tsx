@@ -181,7 +181,7 @@ export function ProjectShowcase() {
           <div className="showcase-navigation">
             <span aria-live="polite">
               {String(active + 1).padStart(2, '0')}{' '}
-              <span className="text-zinc-400">/ 06</span>
+              <span className="text-zinc-400">/ {String(PROJECTS.length).padStart(2, '0')}</span>
             </span>
             <button
               onClick={() => goTo(active - 1)}

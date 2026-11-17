@@ -51,6 +51,15 @@ export const PROJECTS: Project[] = [
         technologies: ['Go', 'TUI', 'BubbleTea', 'Github Actions', 'HTTP'],
     },
     {
+        name: 'Mnemo',
+        description:
+            'An iOS reading companion that turns reflections into Socratic questions and a connected map of ideas. Built with React Native, Expo, and Supabase; available on the App Store.',
+        link: 'https://trymnemo.net/',
+        video: '/mnemo-demo.mp4',
+        id: 'projectmnemo',
+        technologies: ['TypeScript', 'React Native', 'Expo', 'Supabase'],
+    },
+    {
         name: 'RecMind',
         description:
             'Real-time recommendation engine using Go, RabbitMQ pub/sub, and a RAG pipeline with an embedded vector store for sub-10ms semantic search over articles.',
