@@ -69,6 +69,15 @@ export const PROJECTS: Project[] = [
         technologies: ['Go', 'RabbitMQ', 'pgvector', 'RAG'],
     },
     {
+        name: 'ASCII Backgrounds',
+        description:
+            'Built a Python renderer for 15 animated ASCII landscapes with matching desktop wallpapers. A native macOS picker sets the wallpaper and selects its screensaver loop.',
+        link: '',
+        video: '/ascii-backgrounds-demo.mp4',
+        id: 'project-ascii-backgrounds',
+        technologies: ['Python', 'NumPy', 'Pillow', 'FFmpeg', 'Swift'],
+    },
+    {
         name: 'Aniwatch Wrapped',
         description:
             'Went viral on first deploy — 1,000 users in 24 hours. Spotify Wrapped for anime: 15+ personalized year-in-review metrics via GraphQL with caching to bypass rate limits.',
